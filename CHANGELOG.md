@@ -2,6 +2,8 @@
 
 ## 未发布（OpenCV 5 升级批 + 版本戳小批，2026-11-23）
 
+发布决定及验收进度见 [GitHub Issue #2](https://github.com/xiaoyanse/shape-matching-sdk/issues/2)。
+
 运行时依赖 OpenCV 4.10 → 5.0.0（官方发布包，world 单体布局不变）。
 
 ### 行为变更
