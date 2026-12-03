@@ -1,6 +1,6 @@
 # 贡献指南
 
-每项需求或缺陷对应一个仓库 Issue，动态进度只更新 Project 的 Status。建单可留空，实际开发团队按需在 Issue 记录负责人。事项迁移及交付边界见 [项目协作规范](.github/project-workflow.md)。
+每项需求或缺陷对应一个仓库 Issue，动态进度只更新[本仓私有开发看板](https://github.com/users/xiaoyanse/projects/6)的 Status。建单可留空，实际开发团队按需在 Issue 记录负责人。事项迁移及交付边界见 [项目协作规范](.github/project-workflow.md)。
 
 小改使用 Issue 和关联 PR。涉及模型容器格式、C ABI、绑定兼容或运行库换装的复杂变更，先复用仓内现有契约，按需补充设计与验收条件。从 Issue 和 PR 链接适用的 [C ABI 头文件](include/shape_matching.h)、[兼容和迁移说明](README.md)、[更新日志](CHANGELOG.md) 或仓内设计记录。
 
