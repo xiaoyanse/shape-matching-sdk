@@ -27,6 +27,8 @@ scripts/build_native.ps1 -Avx2 -SkipAssemble
 
 构建脚本自动发现 vswhere 最新 MSVC；也可显式传 `-VcVarsPath` / `-OpenCvRoot`。
 
+项目协作、构建验证与交付记录见 [贡献指南](CONTRIBUTING.md)。
+
 ## Python 绑定使用
 
 ```python
