@@ -76,6 +76,12 @@ $env:SHAPE_SDK_RUNTIME = (Resolve-Path .\dist\runtime).Path
 
 本文的构建要求对应默认分支源码。历史标签的依赖和交付内容请以对应版本的[更新日志](CHANGELOG.md)及 [GitHub Releases](https://github.com/xiaoyanse/shape-matching-sdk/releases) 为准。
 
+## 致谢
+
+感谢 [meiqua/shape_based_matching](https://github.com/meiqua/shape_based_matching) 的作者和贡献者。SDK 的形状匹配内核基于该项目的 line2Dup 实现。上游版本和本地修改见[引入版本清单](vendor-integrity.json)及[上游补丁记录](UPSTREAM_PATCHES.md)。
+
+感谢为本 SDK 提供代码、测试、问题报告和文档改进的贡献者。
+
 ## 贡献与许可
 
 问题和建议可在 [GitHub Issues](https://github.com/xiaoyanse/shape-matching-sdk/issues) 提交。复现报告请附 SDK 版本、运行环境、最小步骤和可公开分享的样本。开发流程见[贡献指南](CONTRIBUTING.md)。
