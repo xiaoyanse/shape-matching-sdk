@@ -1,8 +1,6 @@
-# examples —— 三语接入样例
+# SDK 接入示例
 
-SDK v0.1.0 下游接入的最小可运行样例与 C/C++/Python/Rust 指引。唯一契约是
-C ABI v3（`include/shape_matching.h`，8 个导出入口）；Python / Rust 官方绑定
-是其上的平行安全层，训练/匹配/批量/元数据语义与错误口径一致。
+这些示例基于[仓库默认分支](../README.md)。C/C++ 通过 [C ABI v3](../include/shape_matching.h) 接入。Python 和 Rust 绑定提供同一套训练、匹配、批量匹配和元数据能力。
 
 | 文件 | 说明 |
 | --- | --- |
@@ -11,7 +9,7 @@ C ABI v3（`include/shape_matching.h`，8 个导出入口）；Python / Rust 官
 ## 通用前提（三语一致）
 
 1. **制品**：`scripts/build_native.ps1` 产出 `dist/runtime/`（`visionforge_shape.dll` +
-   `opencv_world4100.dll` + 第三方许可证 + `runtime-manifest.json`）。整目录分发与装载，
+   `opencv_world*.dll` + 第三方许可证 + `runtime-manifest.json`）。整目录分发与装载，
    装载方按 manifest 逐文件 SHA256 校验，**不得单文件替换**。
 2. **运行时定位**（三语绑定同契约）：优先 `SHAPE_SDK_RUNTIME` 环境变量指向制品目录；
    缺省仅当绑定位于仓内时自动发现仓内 `dist/runtime`。消费方部署/打包必须显式设置
@@ -57,8 +55,7 @@ transform`（2×3 行优先仿射，参考图整幅坐标 → 帧坐标）。met
    **LoadLibrary + GetProcAddress** 开箱即用（与官方绑定同款运行时装载）；要走
    显式链接需先用 `dumpbin /exports` + `lib /def:` 自建导入库。
 2. **装载与版本协商**：`LoadLibrary` 指向制品目录内 `visionforge_shape.dll`
-   （`opencv_world4100.dll` 与主库同目录即可被找到，否则提前 `SetDllDirectory` /
-   加 PATH）。任何其他调用之前先取 `vf_shape_abi_version()`，非 3 立即停用。
+   （加载时将制品目录加入 DLL 搜索路径，以便解析配套的 OpenCV DLL）。任何其他调用之前先取 `vf_shape_abi_version()`，非 3 立即停用。
 3. **建图**：连续 BGR 8bit 缓冲，`stride == 3×width`，宽高 24..4096。
 4. **训练/加载**：`vf_shape_train_config` 先置 `struct_size = sizeof(...)`，角度
    [-180,180] step>0、缩放 [0.25,2] step>0、`weak_th ≤ strong_th ≤ 1020`、
@@ -91,14 +88,14 @@ transform`（2×3 行优先仿射，参考图整幅坐标 → 帧坐标）。met
 
 **最小五步**：
 
-1. **取包**：`shape-sdk = { path = "<仓库>/bindings/rust/shape-sdk" }`（v0.1.0，
-   edition 2024，MSRV 1.85；当前未发布 registry，走 path 依赖或随制品内嵌源码）。
+1. **取包**：`shape-sdk = { path = "<仓库>/bindings/rust/shape-sdk" }`（edition 2024，
+   最低 Rust 版本为 1.85，可通过 path 依赖使用）。
    运行依赖 libloading/serde/serde_json/sha2。
 2. **设环境**：`SHAPE_SDK_RUNTIME` 指向制品目录。**外部集成必须显式设置**——缺省
    发现只在 crate 位于仓内 `bindings/rust/shape-sdk` 时按编译期路径上溯仓根成立。
    装载即校验 manifest 哈希链并协商 ABI 3。
 3. **建图**：`BgrImage::new(width, height, &bgr_bytes)?`（`data.len() == 3×宽×高`）。
-4. **训练/加载**：`train_model(&img, &TrainParams { roi_xywh, angle_*, scale_*,
+4. **训练/加载**：`train_model(img, &TrainParams { roi_xywh, angle_*, scale_*,
    detector: None, })?` 得 `Vec<u8>`；`Model::from_bytes(&bytes)?` 加载
    （`detector: None` = 原生默认三参 128/30/60）。
 5. **匹配/批量**：`model.match_(img, 70.0, 16)?`；`match_batch(&[BatchRequest
@@ -118,5 +115,5 @@ transform`（2×3 行优先仿射，参考图整幅坐标 → 帧坐标）。met
 - **ABI 升级纪律**：新增字段/函数升次版本且旧绑定协商继续生效；破坏性变更升主版本，
   绑定随制品同步分发——消费方锁定主版本号对接。
 - **旧资产兼容**：0.1.0 起持久化校验收紧，早期默认参数容器的 `meta.cfg=[0,0,0]`
-  加载被拒；无原图时用 `scripts/migrate_zero_cfg.py` 迁移，详见根 README「兼容性与迁移」。
+  加载被拒；无原图时用 `scripts/migrate_zero_cfg.py` 迁移，详见[集成与迁移指南](../docs/integration.md#兼容性与迁移)。
 - **不要**单文件替换 DLL、不要绕过 manifest 校验、不要删除容器内 `ref`/`cfg` 元数据。
