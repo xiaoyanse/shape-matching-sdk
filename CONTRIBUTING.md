@@ -9,5 +9,5 @@
 当前验证在 Windows x64 本机执行。准备 [构建环境](README.md#构建) 及 Python（NumPy `>=2,<3`），在仓库根目录按改动范围运行：
 
 - 原生 SDK 与 Python 主链运行 `./scripts/build_native.ps1 -BuildTests`。它核对 vendor、执行 C++ 测试、装配 `dist/runtime`，并对刚装配的运行库执行 Python 主链回归。
-- Rust 绑定以同一份已装配运行库执行 `cargo test --locked --manifest-path bindings/rust/shape-sdk/Cargo.toml`。如果使用独立运行库目录，显式设置 `SHAPE_SDK_RUNTIME` 指向该目录。
-- 涉及 GPU 或匹配行为时，按 [基准与回归](README.md#基准与回归) 选择相应验证，记录环境、样本和运行结果。缺少设备或样本时记录待验范围。
+- Rust 绑定以同一份已装配运行库执行 `cargo test --locked --manifest-path bindings/rust/shape-sdk/Cargo.toml`。将 `SHAPE_SDK_RUNTIME` 指向装配好的运行库。诊断与模板审计测试还从固定路径加载，请先将同一套运行库文件分别复制到 `build/t2a/runtime` 和 `build/t2b/runtime`。
+- 涉及匹配行为时运行[合成图基准](README.md#基准与回归)。涉及 CUDA 时使用 `./scripts/build_gpu.ps1 -Mode both` 对照 CPU 与 CUDA 构建并运行测试。记录环境、样本、运行结果和待验范围。
