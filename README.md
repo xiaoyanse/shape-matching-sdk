@@ -4,6 +4,10 @@
 
 A shape-template matching SDK for industrial vision on Windows x64. Train a model from a reference image and locate targets across rotation and scale through the C ABI, Python, or Rust.
 
+**下载 v0.4.0（Windows x64，OpenCV 4.10）**
+
+[CUDA 发布包（ZIP）](https://github.com/xiaoyanse/shape-matching-sdk/releases/download/v0.4.0/shape-matching-sdk-0.4.0-windows-x64-cuda.zip) · [SHA-256 校验文件](https://github.com/xiaoyanse/shape-matching-sdk/releases/download/v0.4.0/shape-matching-sdk-0.4.0-windows-x64-cuda.zip.sha256)
+
 ![形状匹配概念图，左侧是带参考轮廓的工件，右侧是旋转后的定位示意](docs/images/shape-matching-hero.png)
 
 *AI 生成的概念图。青色标出参考轮廓，橙色示意匹配后的轮廓和中心。*
